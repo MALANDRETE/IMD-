@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E190 Dispatch Suite</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+body{
+    background:#050505;
+    color:#E5E5E5;
+    font-family: monospace;
+}
+.card{
+    background:#101010;
+    border:1px solid #242424;
+    border-radius:10px;
+    padding:14px;
+}
+.label{
+    color:#8A8A8A;
+    font-size:11px;
+}
+.value{
+    font-weight:bold;
+    color:#39FF14;
+}
+input{
+    background:#000;
+    border:1px solid #333;
+    padding:6px;
+    border-radius:6px;
+    width:100%;
+}
+canvas{
+    background:#000;
+    border:1px solid #222;
+    border-radius:10px;
+}
+</style>
+</head>
+<body class="p-4">
+
+<header class="mb-4">
+    <h1 class="text-2xl font-bold text-green-400">EMBRAER 190 DISPATCH SUITE</h1>
+    <p class="text-gray-500 text-sm">FIR MAIQUETÍA // OCC MODE</p>
+</header>
+
+<div class="grid md:grid-cols-2 gap-4">
+
+<div class="card">
+<h2 class="font-bold mb-3">ROUTE CONFIG</h2>
+
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="label">DEP</label>
+<input id="dep" value="SVMI">
+</div>
+
+<div>
+<label class="label">ARR</label>
+<input id="arr" value="SVMG">
+</div>
+
+<div>
+<label class="label">ALTN</label>
+<input id="altn" value="SVBC">
+</div>
+
+<div>
+<label class="label">FL</label>
+<input id="fl" value="350">
+</div>
+</div>
+
+<div class="mt-3">
+<label class="label">ROUTE</label>
+<input id="route" value="MIQ DAKON PAG">
+</div>
+
+<div class="mt-3">
+<label class="label">HEADWIND (+) / TAILWIND (-)</label>
+<input id="wind" value="15">
+</div>
+
+<button onclick="runDispatch()" class="mt-4 w-full bg-green-400 text-black font-bold p-2 rounded">
+GENERATE DISPATCH
+</button>
+</div>
+
+<div class="card">
+<h2 class="font-bold mb-3">AIRCRAFT STATUS</h2>
+
+<div class="space-y-2">
+<div class="flex justify-between">
+<span>ZFW</span>
+<span id="zfw" class="value">--</span>
+</div>
+
+<div class="flex justify-between">
+<span>TOW</span>
+<span id="tow" class="value">--</span>
+</div>
+
+<div class="flex justify-between">
+<span>LW</span>
+<span id="lw" class="value">--</span>
+</div>
+
+<div class="flex justify-between">
+<span>BLOCK FUEL</span>
+<span id="fuel" class="value">--</span>
+</div>
+
+<div class="flex justify-between">
+<span>TRIP DISTANCE</span>
+<span id="dist" class="value">--</span>
+</div>
+</div>
+</div>
+
+</div>
+
+<div class="card mt-4">
+<h2 class="font-bold mb-3">FIR RADAR MAP</h2>
+<canvas id="map" width="900" height="300"></canvas>
+</div>
+
+<script type="module" src="./main.js"></script>
+
+</body>
+</html>
